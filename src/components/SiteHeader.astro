@@ -4,129 +4,202 @@ const links = [
   ["ABOUT", "/#about"],
   ["WRITING", "/#writing"],
   ["CONTACT", "/#contact"],
+  ["RESUME", "/#resume"],
+];
+
+const socials = [
+  [
+    "LinkedIn",
+    "https://www.linkedin.com/in/arnold-curiano-118362223/",
+    "linkedin/0A66C2",
+  ],
+  ["GitHub", "https://github.com/arnoldcuriano", "github/181717"],
+  ["Viber", "viber://chat?number=%2B639294600466", "viber/7360F2"],
 ];
 ---
 
-<header class="border-b border-border">
-  <div class="site-container flex h-18 items-center justify-between gap-6">
-    <a
-      class="inline-flex min-h-11 items-center text-xl font-semibold tracking-tight"
-      href="/#intro"
-      aria-label="Arnold Curiano, home"
-    >
+<header class="header">
+  <div class="wrap header-inner">
+    <a class="mark" href="/#top" aria-label="Arnold Curiano home">
       AC.
     </a>
-
-    <nav aria-label="Primary" class="hidden md:block">
-      <ul class="flex items-center gap-7 font-mono text-xs tracking-wide lg:gap-10">
-        {links.map(([label, href]) => (
-          <li>
-            <a
-              class="nav-link inline-flex min-h-11 items-center"
-              href={href}
-              aria-label={label}
-            >
-              {label}
-            </a>
-          </li>
-        ))}
-      </ul>
+    <nav class="desktop-nav" aria-label="Primary">
+      {links.map(([label, href]) => (
+        <a href={href}>{label}</a>
+      ))}
     </nav>
-
-    <button
-      id="menu-toggle"
-      type="button"
-      aria-controls="mobile-navigation"
-      aria-expanded="false"
-      class="flex size-11 items-center justify-center md:hidden"
-      aria-label="Menu"
-    >
-      <span class="flex flex-col gap-1.5" aria-hidden="true">
-        <span class="h-px w-5 bg-foreground"></span>
-        <span class="h-px w-5 bg-foreground"></span>
-      </span>
-    </button>
-  </div>
-  <div id="mobile-navigation" class="mobile-panel" inert>
-    <nav aria-label="Mobile" class="min-h-0 overflow-hidden">
-      <ul class="site-container border-t border-border py-4 font-mono text-sm tracking-wide">
-        {links.map(([label, href]) => (
-          <li>
+    <div class="header-actions">
+      <button
+        class="text-button theme-toggle"
+        type="button"
+        aria-label="Switch to dark mode"
+      >
+        DARK
+      </button>
+      <button
+        class="text-button sound-toggle"
+        type="button"
+        aria-label="Turn sound on"
+        aria-pressed="false"
+      >
+        SOUND OFF
+      </button>
+      <div class="socials">
+        <button
+          class="text-button socials-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="socials-menu"
+        >
+          SOCIALS ↓
+        </button>
+        <div class="socials-menu" id="socials-menu" hidden>
+          {socials.map(([label, href, icon]) => (
             <a
-              class="nav-link flex min-h-12 items-center"
               href={href}
-              aria-label={label}
+              target={href.startsWith("https:") ? "_blank" : undefined}
+              rel={
+                href.startsWith("https:") ? "noopener noreferrer" : undefined
+              }
             >
-              {label}
+              <img
+                src={`https://cdn.simpleicons.org/${icon}`}
+                alt=""
+                loading="lazy"
+              />
+              {label} ↗
             </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
+          ))}
+        </div>
+      </div>
+      <button
+        class="text-button menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        MENU +
+      </button>
+    </div>
   </div>
+  <nav class="menu-panel" id="mobile-menu" aria-label="Mobile" hidden>
+    {links.map(([label, href]) => (
+      <a href={href}>{label}</a>
+    ))}
+    {socials.map(([label, href]) => (
+      <a href={href}>{label.toUpperCase()}</a>
+    ))}
+  </nav>
 </header>
 
-<style>
-  .nav-link::after {
-    content: " |";
-    opacity: 0;
-  }
-
-  .nav-link:hover::after,
-  .nav-link:focus-visible::after {
-    opacity: 1;
-    animation: cursor-blink 1s steps(1, end) infinite;
-  }
-
-  @keyframes cursor-blink {
-    50% {
-      opacity: 0;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .nav-link:hover::after,
-    .nav-link:focus-visible::after {
-      animation: none;
-    }
-  }
-
-  .mobile-panel {
-    display: grid;
-    grid-template-rows: 0fr;
-    transition: grid-template-rows var(--motion-duration);
-  }
-
-  .mobile-panel:not([inert]) {
-    grid-template-rows: 1fr;
-  }
-
-  @media (min-width: 48rem) {
-    .mobile-panel {
-      display: none;
-    }
-  }
-</style>
-
 <script>
-  const toggle = document.querySelector<HTMLButtonElement>("#menu-toggle")!;
-  const panel = document.querySelector<HTMLElement>("#mobile-navigation")!;
+  const themeButton =
+    document.querySelector<HTMLButtonElement>(".theme-toggle")!;
+  const menuButton = document.querySelector<HTMLButtonElement>(".menu-toggle")!;
+  const mobileMenu = document.querySelector<HTMLElement>("#mobile-menu")!;
+  const socialsButton =
+    document.querySelector<HTMLButtonElement>(".socials-toggle")!;
+  const socialsMenu = document.querySelector<HTMLElement>("#socials-menu")!;
+  const soundButton =
+    document.querySelector<HTMLButtonElement>(".sound-toggle")!;
 
-  const setOpen = (open: boolean) => {
-    toggle.setAttribute("aria-expanded", String(open));
-    toggle.setAttribute("aria-label", open ? "Close menu" : "Menu");
-    panel.inert = !open;
+  const renderTheme = () => {
+    const dark =
+      document.documentElement.dataset.theme === "dark" ||
+      (!document.documentElement.dataset.theme &&
+        matchMedia("(prefers-color-scheme: dark)").matches);
+    themeButton.textContent = dark ? "LIGHT" : "DARK";
+    themeButton.setAttribute(
+      "aria-label",
+      `Switch to ${dark ? "light" : "dark"} mode`,
+    );
   };
+  renderTheme();
+  themeButton.addEventListener("click", () => {
+    const theme = themeButton.textContent === "DARK" ? "dark" : "light";
+    document.documentElement.dataset.theme = theme;
+    try {
+      localStorage.setItem("portfolio-theme", theme);
+    } catch {}
+    renderTheme();
+  });
 
-  toggle.addEventListener("click", () => setOpen(panel.inert));
-  toggle.closest("header")!.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && !panel.inert) {
-      setOpen(false);
-      toggle.focus();
+  const closeMenu = () => {
+    mobileMenu.hidden = true;
+    menuButton.setAttribute("aria-expanded", "false");
+    menuButton.textContent = "MENU +";
+  };
+  menuButton.addEventListener("click", () => {
+    mobileMenu.hidden = !mobileMenu.hidden;
+    menuButton.setAttribute("aria-expanded", String(!mobileMenu.hidden));
+    menuButton.textContent = mobileMenu.hidden ? "MENU +" : "CLOSE ×";
+  });
+  mobileMenu.addEventListener("click", (event) => {
+    if (event.target instanceof Element && event.target.closest("a"))
+      closeMenu();
+  });
+
+  const closeSocials = () => {
+    socialsMenu.hidden = true;
+    socialsButton.setAttribute("aria-expanded", "false");
+  };
+  socialsButton.addEventListener("click", () => {
+    socialsMenu.hidden = !socialsMenu.hidden;
+    socialsButton.setAttribute("aria-expanded", String(!socialsMenu.hidden));
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      if (!mobileMenu.hidden) {
+        closeMenu();
+        menuButton.focus();
+      }
+      if (!socialsMenu.hidden) {
+        closeSocials();
+        socialsButton.focus();
+      }
     }
   });
-  panel.addEventListener("click", (event) => {
-    if (event.target instanceof Element && event.target.closest("a"))
-      setOpen(false);
+  document.addEventListener("click", (event) => {
+    if (event.target instanceof Element && !event.target.closest(".socials"))
+      closeSocials();
+  });
+
+  let audioContext: AudioContext | undefined;
+  let soundOn = false;
+  const tick = () => {
+    if (!soundOn || matchMedia("(prefers-reduced-motion: reduce)").matches)
+      return;
+    try {
+      audioContext ??= new AudioContext();
+      const oscillator = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      oscillator.type = "sine";
+      oscillator.frequency.value = 690;
+      gain.gain.setValueAtTime(0.015, audioContext.currentTime);
+      gain.gain.exponentialRampToValueAtTime(
+        0.001,
+        audioContext.currentTime + 0.045,
+      );
+      oscillator.connect(gain).connect(audioContext.destination);
+      oscillator.start();
+      oscillator.stop(audioContext.currentTime + 0.045);
+    } catch {}
+  };
+  soundButton.addEventListener("click", () => {
+    soundOn = !soundOn;
+    soundButton.textContent = soundOn ? "SOUND ON" : "SOUND OFF";
+    soundButton.setAttribute(
+      "aria-label",
+      `Turn sound ${soundOn ? "off" : "on"}`,
+    );
+    soundButton.setAttribute("aria-pressed", String(soundOn));
+    tick();
+  });
+  document.addEventListener("click", (event) => {
+    if (
+      event.target instanceof Element &&
+      event.target.closest(".project-link, .cap-trigger")
+    )
+      tick();
   });
 </script>

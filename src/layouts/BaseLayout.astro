@@ -1,7 +1,10 @@
 ---
 import "@fontsource-variable/inter";
+import "@fontsource/dm-mono/400.css";
+import "@fontsource/dm-mono/500.css";
 import "../styles/global.css";
 import SiteHeader from "../components/SiteHeader.astro";
+import AnalyticsConsent from "../components/AnalyticsConsent.astro";
 
 interface Props {
   title: string;
@@ -19,6 +22,13 @@ const canonical =
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
+    <script is:inline>
+      try {
+        const theme = localStorage.getItem("portfolio-theme");
+        if (theme === "light" || theme === "dark")
+          document.documentElement.dataset.theme = theme;
+      } catch {}
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -30,12 +40,19 @@ const canonical =
     <meta name="twitter:card" content="summary" />
   </head>
   <body>
-    <a class="skip-link" href="#main">
+    <a class="skip" href="#main">
       Skip to content
     </a>
     <SiteHeader />
-    <main id="main" class="site-container">
+    <main id="main">
       <slot />
     </main>
+    <footer class="footer">
+      <div class="wrap footer-inner mono muted">
+        <span>© ARNOLD CURIANO</span>
+        <a href="/#top">BACK TO TOP ↑</a>
+      </div>
+    </footer>
+    <AnalyticsConsent />
   </body>
 </html>

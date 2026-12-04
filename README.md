@@ -23,8 +23,10 @@ The `review` script checks formatting, Astro and TypeScript diagnostics, and the
 
 Pages and components live in `src/`. Blog posts use Markdown or MDX in `src/content/blog/` and Astro Content Collections; no posts have been published yet. Static assets live in `public/`.
 
-`public/project-placeholder.svg` is the neutral AC. image for work without an approved public screenshot. Replace it with verified project media when available.
+Work is presented as a text list. The resume PDF in `public/` is available to view and download from the site.
 
 Pushes to `main` deploy through [GitHub Actions](.github/workflows/deploy.yml). The domain is configured in `astro.config.mjs`, GitHub Pages, and Cloudflare DNS. Changes to the domain must stay consistent across those settings.
 
-The standalone design review mockup and its resume PDF are kept locally under `.local/mockup/`. That directory is ignored by Git and excluded from the site build.
+The standalone design review mockup remains local under `.local/mockup/`. That directory is ignored by Git and excluded from the site build.
+
+The contact form is a disabled preview until a delivery service and spam protection are configured. Tag Manager loads only after a visitor allows optional analytics; GA4 reporting still requires a tag configured in the container.
