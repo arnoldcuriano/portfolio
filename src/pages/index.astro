@@ -270,7 +270,6 @@ const capabilities = [
         </div>
       </div>
       <div class="hero-aside">
-        <p>I work across frontend and backend development.</p>
         <figure
           class="hero-lanyard"
           aria-label="Arnold Curiano portrait on an interactive lanyard"
@@ -282,15 +281,29 @@ const capabilities = [
             style={undefined}
             finish="matte"
             breeze={0}
+            anchor="right"
             client:visible
           />
           <noscript>
             <img src="/arnold-portrait.jpg" alt="Arnold Curiano" />
           </noscript>
         </figure>
-        <a class="hero-link" href="#work">
-          EXPLORE PROJECTS ↘
+        <a
+          class="hero-graph"
+          href="https://github.com/arnoldcuriano"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="View Arnold's public GitHub profile"
+        >
+          <img
+            src="https://contribkit.app/user/arnoldcuriano.svg?shape=square&background=transparent"
+            alt="Arnold Curiano's public GitHub contribution graph"
+            width="688"
+            height="126"
+            loading="lazy"
+          />
         </a>
+        <p>I work across frontend and backend development.</p>
       </div>
     </div>
   </section>
