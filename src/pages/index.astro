@@ -301,24 +301,31 @@ const capabilities = [
       <h2 id="work-title">Projects</h2>
       <p class="mono muted">14 PROJECTS</p>
     </div>
-    <ol class="project-list">
-      {projects.map(([title, url, stack], index) => (
-        <WorkRow number={index + 1} title={title} url={url} stack={stack} />
+    <div class="work-content">
+      <ol class="project-list">
+        {projects.map(([title, url, stack], index) => (
+          <WorkRow number={index + 1} title={title} url={url} stack={stack} />
+        ))}
+      </ol>
+      {otherWork.map((group, groupIndex) => (
+        <div class="project-group">
+          <h3 id={`project-group-${groupIndex}`}>{group.title}</h3>
+          <ol
+            class="project-list"
+            aria-labelledby={`project-group-${groupIndex}`}
+          >
+            {group.items.map(([title, url, stack], index) => (
+              <WorkRow
+                number={index + 1}
+                title={title}
+                url={url}
+                stack={stack}
+              />
+            ))}
+          </ol>
+        </div>
       ))}
-    </ol>
-    {otherWork.map((group, groupIndex) => (
-      <div class="project-group">
-        <h3 id={`project-group-${groupIndex}`}>{group.title}</h3>
-        <ol
-          class="project-list"
-          aria-labelledby={`project-group-${groupIndex}`}
-        >
-          {group.items.map(([title, url, stack], index) => (
-            <WorkRow number={index + 1} title={title} url={url} stack={stack} />
-          ))}
-        </ol>
-      </div>
-    ))}
+    </div>
   </section>
 
   <section
@@ -556,3 +563,24 @@ const capabilities = [
     });
   </script>
 </BaseLayout>
+
+<script>
+  if (
+    !matchMedia("(prefers-reduced-motion: reduce)").matches &&
+    "IntersectionObserver" in window
+  ) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add("project-entered");
+          observer.unobserve(entry.target);
+        }
+      },
+      { threshold: 0.1 },
+    );
+    document.querySelectorAll("#work .project-row").forEach((row) => {
+      observer.observe(row);
+    });
+  }
+</script>

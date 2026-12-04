@@ -141,13 +141,16 @@ section {
   background: var(--bg);
 }
 .header-inner {
-  min-height: 82px;
+  min-height: 64px;
   display: flex;
   align-items: center;
-  gap: 34px;
+  gap: 24px;
 }
 .mark {
-  font-size: 1.45rem;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 1.3rem;
   font-weight: 600;
   text-decoration: none;
   letter-spacing: -0.07em;
@@ -156,7 +159,7 @@ section {
 .desktop-nav {
   display: flex;
   align-items: center;
-  gap: clamp(18px, 2.6vw, 44px);
+  gap: clamp(16px, 2vw, 28px);
 }
 .desktop-nav a,
 .menu-panel a {
@@ -164,6 +167,11 @@ section {
   font-size: 0.74rem;
   text-decoration: none;
   white-space: nowrap;
+}
+.desktop-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 .desktop-nav a::after,
 .menu-panel a::after {
@@ -185,7 +193,7 @@ section {
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 10px;
 }
 .text-button {
   background: none;
@@ -193,7 +201,8 @@ section {
   color: var(--fg);
   font-family: "DM Mono", monospace;
   font-size: 0.72rem;
-  padding: 10px 2px;
+  min-height: 44px;
+  padding: 8px 2px;
 }
 .text-button:hover {
   text-decoration: underline;
@@ -359,13 +368,16 @@ section {
   margin: 0;
   border-top: 1px solid var(--line);
 }
+.work-content {
+  min-width: 0;
+}
 .project-list li {
   border-bottom: 1px solid var(--line);
   min-width: 0;
 }
 .project-row {
   display: grid;
-  grid-template-columns: 32px minmax(0, 1fr) 20px;
+  grid-template-columns: 32px minmax(0, 1fr);
   column-gap: 12px;
   row-gap: 5px;
   align-content: center;
@@ -394,29 +406,24 @@ section {
   transition: transform 0.18s ease;
 }
 .project-row .stack {
-  grid-column: 2 / 4;
+  grid-column: 2;
   grid-row: 2;
   font-family: "DM Mono", monospace;
   font-size: 0.72rem;
   line-height: 1.5;
 }
-.project-row .arrow {
-  grid-column: 3;
-  grid-row: 1;
-  font-size: 1.2rem;
-  opacity: 0.4;
-  transition:
-    opacity 0.18s ease,
-    transform 0.18s ease;
-}
 .project-link:hover .project-name,
 .project-link:focus-visible .project-name {
   transform: translateX(4px);
 }
-.project-link:hover .arrow,
-.project-link:focus-visible .arrow {
-  opacity: 1;
-  transform: translate(3px, -3px);
+@keyframes project-reveal {
+  from {
+    opacity: 0.65;
+    transform: translateY(8px);
+  }
+}
+.project-entered {
+  animation: project-reveal 300ms ease-out both;
 }
 .project-group {
   margin-top: 32px;
@@ -433,25 +440,28 @@ section {
 .project-group .project-name {
   font-size: clamp(1.1rem, 1.5vw, 1.3rem);
 }
-@media (min-width: 780px) {
-  #work,
-  #work .project-group {
+@media (min-width: 1024px) {
+  #work {
     display: grid;
-    grid-template-columns: minmax(150px, 1fr) minmax(0, 3fr);
+    grid-template-columns: minmax(170px, 1fr) minmax(0, 3fr);
     column-gap: clamp(24px, 3vw, 48px);
+    align-items: start;
   }
   #work > .section-head {
+    position: sticky;
+    top: 84px;
     display: block;
     padding-bottom: 0;
   }
   #work > .section-head p {
     margin-top: 12px;
   }
-  #work > .project-list {
-    border-top: 0;
+  #work .project-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(20px, 2vw, 32px);
   }
   #work .project-group {
-    grid-column: 1 / -1;
     border-top: 1px solid var(--line);
     padding-top: 24px;
   }
@@ -459,26 +469,12 @@ section {
     border-top: 0;
   }
 }
-@media (max-width: 779px) {
+@media (max-width: 1023px) {
   .project-row {
     min-height: 70px;
   }
   .project-group .project-row {
     min-height: 66px;
-  }
-}
-@media (min-width: 1200px) {
-  .project-row {
-    grid-template-columns: 32px minmax(0, 1fr) minmax(0, 1fr) 20px;
-    align-items: baseline;
-    row-gap: 0;
-  }
-  .project-row .stack {
-    grid-column: 3;
-    grid-row: 1;
-  }
-  .project-row .arrow {
-    grid-column: 4;
   }
 }
 .cap-list {
@@ -655,7 +651,7 @@ section {
 }
 @media (max-width: 650px) {
   .header-inner {
-    min-height: 66px;
+    min-height: 58px;
     gap: 14px;
   }
   .header-actions {
@@ -732,6 +728,9 @@ section {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+  .project-entered {
+    animation: none;
   }
   .ticker {
     mask-image: none;
