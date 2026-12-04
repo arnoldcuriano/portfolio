@@ -659,7 +659,7 @@ section {
     grid-template-columns: 1fr;
   }
   .footer-inner {
-    display: block;
+    flex-direction: column;
   }
 }
 @media (max-width: 370px) {
