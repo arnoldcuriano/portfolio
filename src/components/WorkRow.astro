@@ -1,0 +1,31 @@
+---
+interface Props {
+  number: number;
+  title: string;
+  url: string;
+  stack: string;
+}
+
+const { number, title, url, stack } = Astro.props;
+const Tag = url ? "a" : "div";
+---
+
+<li>
+  <Tag
+    class:list={["project-row", { "project-link": Boolean(url) }]}
+    href={url || undefined}
+    target={url ? "_blank" : undefined}
+    rel={url ? "noopener noreferrer" : undefined}
+  >
+    <span class="number mono" aria-hidden="true">
+      {String(number).padStart(2, "0")}
+    </span>
+    <span class="project-name">{title}</span>
+    <span class="stack">{stack}</span>
+    {url && (
+      <span class="arrow" aria-hidden="true">
+        ↗
+      </span>
+    )}
+  </Tag>
+</li>

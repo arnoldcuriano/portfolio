@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import WorkRow from "../components/WorkRow.astro";
 
 const projects = [
   ["Hyundai Site", "https://www.hyundai.com/", "Adobe Experience Manager"],
@@ -52,7 +53,81 @@ const projects = [
     "WordPress · Elementor Pro · ACF Pro",
   ],
   ["Smile Valley DC", "https://smilevalleydc.com/", "WordPress"],
-];
+] as const;
+
+const otherWork = [
+  {
+    title: "Maintaining",
+    items: [
+      ["boschbybge.ph", "https://boschbybge.ph/", "Shopify"],
+      ["lotustools.ph", "https://lotustools.ph/", "Shopify"],
+      [
+        "beglobalecommercecorp.com",
+        "https://beglobalecommercecorp.com/",
+        "WordPress · Elementor Pro · ACF Pro",
+      ],
+      ["tatara.com.ph", "https://tatara.com.ph/", "Shopify"],
+      ["ultrafresh.ph", "https://ultrafresh.ph/", "Shopify"],
+      ["belowsrp.com", "", "Shopify · public page unavailable"],
+    ],
+  },
+  {
+    title: "Deployed",
+    items: [
+      [
+        "Caress.com.ph",
+        "https://caress.com.ph/",
+        "cPanel · DNS configuration · backup · database migration",
+      ],
+      [
+        "Charmee.com.ph",
+        "https://charmee.com.ph/",
+        "cPanel · DNS configuration · backup · database migration",
+      ],
+    ],
+  },
+  {
+    title: "Unavailable projects",
+    items: [
+      [
+        "app.beglobalecommerce.com",
+        "",
+        "React · Node.js · AWS Lambda · S3 · System Parameter Manager",
+      ],
+      ["hr.grandtech.com", "", "QA of HR system"],
+    ],
+  },
+  {
+    title: "Mobile app",
+    items: [
+      [
+        "Villa Excellance Food Ordering",
+        "",
+        "GloriaFood mobile application setup and deployment",
+      ],
+    ],
+  },
+  {
+    title: "Side projects",
+    items: [
+      [
+        "QuickTools",
+        "https://quick-tools-mu-sable.vercel.app/",
+        "Developer tools · React · Tailwind CSS · open-source tools · xcerjAI project contributor",
+      ],
+      [
+        "Drum Kit",
+        "https://github.com/arnoldcuriano/Drum-Kit-Starting-Files",
+        "HTML · CSS · JavaScript",
+      ],
+      [
+        "Simon Game Challenge",
+        "https://arnoldcuriano.github.io/Simon-Game-Challenge/",
+        "HTML · CSS · JavaScript",
+      ],
+    ],
+  },
+] as const;
 
 const ticker = [
   ["javascript", "F7DF1E"],
@@ -168,7 +243,6 @@ const capabilities = [
   <section class="hero wrap" id="top" aria-labelledby="hero-title">
     <div class="hero-top mono muted">
       <span>ARNOLD CURIANO / PHILIPPINES</span>
-      <span>FULL-STACK DEVELOPER / PORTFOLIO</span>
     </div>
     <div class="hero-grid">
       <div>
@@ -224,44 +298,27 @@ const capabilities = [
 
   <section id="work" class="section wrap rule" aria-labelledby="work-title">
     <div class="section-head">
-      <h2 id="work-title">Work</h2>
+      <h2 id="work-title">Projects</h2>
       <p class="mono muted">14 PROJECTS</p>
     </div>
     <ol class="project-list">
       {projects.map(([title, url, stack], index) => (
-        <li>
-          <a
-            class="project-link"
-            href={url}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <span class="number mono" aria-hidden="true">
-              {String(index + 1).padStart(2, "0")}
-            </span>
-            <span class="project-name">{title}</span>
-            <span class="stack">{stack}</span>
-            <span class="arrow" aria-hidden="true">
-              ↗
-            </span>
-          </a>
-        </li>
+        <WorkRow number={index + 1} title={title} url={url} stack={stack} />
       ))}
     </ol>
-    <div class="work-extra">
-      <div>
-        <h3>Mobile applications</h3>
-        <ul>
-          <li>
-            Villa Excellance Food Ordering
-            <small>GloriaFood mobile app setup and deployment</small>
-          </li>
-          <li>
-            BGE Core<small>Paused development</small>
-          </li>
-        </ul>
+    {otherWork.map((group, groupIndex) => (
+      <div class="project-group">
+        <h3 id={`project-group-${groupIndex}`}>{group.title}</h3>
+        <ol
+          class="project-list"
+          aria-labelledby={`project-group-${groupIndex}`}
+        >
+          {group.items.map(([title, url, stack], index) => (
+            <WorkRow number={index + 1} title={title} url={url} stack={stack} />
+          ))}
+        </ol>
       </div>
-    </div>
+    ))}
   </section>
 
   <section
@@ -380,7 +437,7 @@ const capabilities = [
           For project inquiries, reach out directly while the form is being
           prepared.
         </p>
-        <a href="mailto:arnoldcuriano84@gmail.com">
+        <a class="contact-email" href="mailto:arnoldcuriano84@gmail.com">
           arnoldcuriano84@gmail.com ↗
         </a>
       </div>

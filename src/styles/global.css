@@ -358,7 +358,7 @@ section {
 .project-list li {
   border-bottom: 1px solid var(--line);
 }
-.project-link {
+.project-row {
   display: grid;
   grid-template-columns: 48px minmax(0, 1fr) minmax(180px, 0.55fr) 20px;
   gap: 20px;
@@ -368,23 +368,23 @@ section {
   text-decoration: none;
   color: var(--fg);
 }
-.project-link .number,
-.project-link .stack {
+.project-row .number,
+.project-row .stack {
   color: var(--muted);
 }
-.project-link .project-name {
+.project-row .project-name {
   font-size: clamp(1.45rem, 2.6vw, 2.8rem);
   line-height: 1.12;
   letter-spacing: -0.055em;
   font-weight: 500;
   transition: transform 0.22s ease;
 }
-.project-link .stack {
+.project-row .stack {
   font-family: "DM Mono", monospace;
   font-size: 0.72rem;
   line-height: 1.5;
 }
-.project-link .arrow {
+.project-row .arrow {
   font-size: 1.2rem;
   opacity: 0.4;
   transition:
@@ -400,32 +400,21 @@ section {
   opacity: 1;
   transform: translate(3px, -3px);
 }
-.work-extra {
+.project-group {
   margin-top: 70px;
-  max-width: 440px;
 }
-.work-extra h3 {
-  font-size: 1rem;
+.project-group h3 {
+  font-size: clamp(1.5rem, 2.6vw, 2.3rem);
   font-weight: 500;
+  letter-spacing: -0.05em;
   margin: 0 0 18px;
 }
-.work-extra ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
+.project-group .project-row {
+  min-height: 82px;
 }
-.work-extra li {
-  border-top: 1px solid var(--line);
-  padding: 12px 0;
-  font-size: 0.83rem;
-  line-height: 1.5;
-}
-.work-extra small {
-  display: block;
-  color: var(--muted);
-  font-family: "DM Mono", monospace;
-  font-size: 0.66rem;
-  margin-top: 4px;
+.project-group .project-name {
+  font-size: clamp(1.15rem, 2vw, 1.8rem);
+  overflow-wrap: anywhere;
 }
 .cap-list {
   border-top: 1px solid var(--line);
@@ -647,24 +636,24 @@ section {
   .contact-grid {
     grid-template-columns: 1fr;
   }
-  .project-link {
+  .project-row {
     grid-template-columns: 32px minmax(0, 1fr) 20px;
     gap: 12px;
     min-height: 96px;
   }
-  .project-link .project-name {
+  .project-row .project-name {
     font-size: 1.45rem;
   }
-  .project-link .stack {
+  .project-row .stack {
     grid-column: 2;
     grid-row: 2;
   }
-  .project-link .arrow {
+  .project-row .arrow {
     grid-column: 3;
     grid-row: 1;
   }
-  .work-extra {
-    margin-top: 60px;
+  .project-group {
+    margin-top: 56px;
   }
   .contact-form {
     grid-template-columns: 1fr;
@@ -728,6 +717,19 @@ section {
 .contact-intro {
   max-width: 430px;
   line-height: 1.6;
+  color: var(--muted);
+}
+.contact-email {
+  display: inline-block;
+  color: var(--fg);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+.contact-email:hover,
+.contact-email:focus-visible {
+  text-decoration-thickness: 2px;
 }
 .field :disabled {
   opacity: 1;
