@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-labelledby="title desc">
+  <title id="title">AC. project image placeholder</title>
+  <desc id="desc">A monochrome placeholder for projects without an approved public image.</desc>
+  <rect width="1200" height="750" fill="#f5f5f5"/>
+  <path d="M48 48H1152M48 702H1152" stroke="#d4d4d4"/>
+  <text x="48" y="94" fill="#525252" font-family="ui-monospace, Consolas, monospace" font-size="16" letter-spacing="1">ARNOLD CURIANO / SELECTED WORK</text>
+  <text x="600" y="422" text-anchor="middle" fill="#000" font-family="Inter, Arial, sans-serif" font-size="168" font-weight="500" letter-spacing="-13">AC.</text>
+  <text x="48" y="678" fill="#525252" font-family="ui-monospace, Consolas, monospace" font-size="16" letter-spacing="1">PUBLIC IMAGE UNAVAILABLE</text>
+  <text x="1152" y="678" text-anchor="end" fill="#525252" font-family="ui-monospace, Consolas, monospace" font-size="16">AC.</text>
+</svg>
