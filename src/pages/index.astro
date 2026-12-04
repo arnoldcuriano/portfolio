@@ -167,7 +167,7 @@ const capabilities = [
       ["Contact Form 7", "", ""],
       ["ACF Pro", "", ""],
       ["Underscores (_s)", "", ""],
-      ["Adobe Experience Manager", "adobeexperiencecloud", "FA0F00"],
+      ["Adobe Experience Manager", "", ""],
       ["Shopify", "shopify", "7AB55C"],
       ["Webflow", "webflow", "146EF5"],
       ["Squarespace", "squarespace", "222222"],
@@ -187,8 +187,8 @@ const capabilities = [
   [
     "AI Development",
     [
-      ["ChatGPT", "openai", "412991"],
-      ["OpenAI Codex", "openai", "412991"],
+      ["ChatGPT", "", ""],
+      ["OpenAI Codex", "", ""],
       ["AI Coding Agents", "", ""],
       ["Agentic Development Workflows", "", ""],
       ["Prompt & Context Engineering", "", ""],
@@ -210,7 +210,7 @@ const capabilities = [
   [
     "Testing & QA",
     [
-      ["Playwright", "playwright", "2EAD33"],
+      ["Playwright", "/technology/playwright.svg", ""],
       ["E2E Testing", "", ""],
       ["AI-Assisted Test Planning & Generation", "", ""],
     ],
@@ -219,9 +219,9 @@ const capabilities = [
     "Design & Diagramming",
     [
       ["Figma", "figma", "F24E1E"],
-      ["Adobe XD", "adobexd", "FF61F6"],
-      ["Photoshop", "adobephotoshop", "31A8FF"],
-      ["Canva", "canva", "00C4CC"],
+      ["Adobe XD", "/technology/adobe-xd.svg", ""],
+      ["Photoshop", "/technology/photoshop.svg", ""],
+      ["Canva", "/technology/canva.svg", ""],
       ["Diagrams.net", "", ""],
     ],
   ],
@@ -367,7 +367,11 @@ const capabilities = [
                 <span class="tool">
                   {slug && (
                     <img
-                      src={"https://cdn.simpleicons.org/" + slug + "/" + color}
+                      src={
+                        slug.startsWith("/")
+                          ? slug
+                          : "https://cdn.simpleicons.org/" + slug + "/" + color
+                      }
                       alt=""
                       width="18"
                       height="18"
