@@ -305,12 +305,6 @@ section {
   justify-items: end;
   gap: 12px;
 }
-.hero-aside p {
-  width: min(100%, 360px);
-  margin: 0;
-  font-size: clamp(1rem, 1.25vw, 1.2rem);
-  line-height: 1.5;
-}
 .hero-lanyard {
   width: 100%;
   height: clamp(320px, 34vw, 460px);
@@ -343,6 +337,12 @@ section {
     black 93%,
     transparent
   );
+}
+.hero-caption {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.5;
 }
 .ticker-track {
   display: flex;
@@ -441,6 +441,16 @@ section {
   letter-spacing: -0.02em;
   margin: 0 0 15px;
 }
+@media (min-width: 768px) {
+  .project-group h3 {
+    position: sticky;
+    top: 84px;
+    z-index: 2;
+    margin-bottom: 0;
+    padding: 10px 0 15px;
+    background: var(--bg);
+  }
+}
 .project-group .project-row {
   min-height: 58px;
 }
@@ -448,21 +458,6 @@ section {
   font-size: clamp(1.1rem, 1.5vw, 1.3rem);
 }
 @media (min-width: 1024px) {
-  #work {
-    display: grid;
-    grid-template-columns: minmax(170px, 1fr) minmax(0, 3fr);
-    column-gap: clamp(24px, 3vw, 48px);
-    align-items: start;
-  }
-  #work > .section-head {
-    position: sticky;
-    top: 84px;
-    display: block;
-    padding-bottom: 0;
-  }
-  #work > .section-head p {
-    margin-top: 12px;
-  }
   #work .project-list {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -474,6 +469,28 @@ section {
   }
   #work .project-group .project-list {
     border-top: 0;
+  }
+}
+@media (min-width: 900px) {
+  .section {
+    display: grid;
+    grid-template-columns: minmax(170px, 1fr) minmax(0, 3fr);
+    column-gap: clamp(24px, 3vw, 48px);
+    align-items: start;
+  }
+  .section > .section-head,
+  #contact > .contact-aside {
+    position: sticky;
+    top: 84px;
+    z-index: 2;
+    background: var(--bg);
+  }
+  .section > .section-head {
+    display: block;
+    padding: 0;
+  }
+  .section > .section-head p {
+    margin-top: 12px;
   }
 }
 @media (max-width: 1023px) {
@@ -582,19 +599,6 @@ section {
 .small-links a:hover {
   text-decoration: underline;
   text-underline-offset: 3px;
-}
-@media (min-width: 900px) {
-  #about,
-  #contact {
-    display: grid;
-    grid-template-columns: minmax(170px, 1fr) minmax(0, 3fr);
-    column-gap: clamp(24px, 3vw, 48px);
-    align-items: start;
-  }
-  #about .section-head,
-  #contact .section-head {
-    padding: 0;
-  }
 }
 .writing-empty {
   padding: 42px 0;
