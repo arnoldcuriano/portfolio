@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import WorkRow from "../components/WorkRow.astro";
+import Lanyard from "../components/Lanyard.jsx";
 
 const projects = [
   ["Hyundai Site", "https://www.hyundai.com/", "Adobe Experience Manager"],
@@ -270,25 +271,23 @@ const capabilities = [
       </div>
       <div class="hero-aside">
         <p>I work across frontend and backend development.</p>
-        <div class="hero-facts mono muted">
-          <span>5+ YEARS OF EXPERIENCE</span>
-          <span>AVAILABLE FOR INTERNATIONAL WORK</span>
-        </div>
-        <a
-          class="graph-link"
-          href="https://github.com/arnoldcuriano"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="View Arnold's public GitHub profile"
+        <figure
+          class="hero-lanyard"
+          aria-label="Arnold Curiano portrait on an interactive lanyard"
         >
-          <img
-            class="graph"
-            src="https://contribkit.app/user/arnoldcuriano.svg?shape=square&background=transparent"
-            alt="Arnold Curiano's public GitHub contribution graph"
-            width="688"
-            height="126"
+          <Lanyard
+            frontImage="/arnold-portrait.jpg"
+            backImage={undefined}
+            strapImage={undefined}
+            style={undefined}
+            finish="matte"
+            breeze={0}
+            client:visible
           />
-        </a>
+          <noscript>
+            <img src="/arnold-portrait.jpg" alt="Arnold Curiano" />
+          </noscript>
+        </figure>
         <a class="hero-link" href="#work">
           EXPLORE PROJECTS ↘
         </a>

@@ -304,24 +304,22 @@ section {
   font-size: clamp(1rem, 1.25vw, 1.2rem);
   line-height: 1.5;
 }
-.hero-facts {
-  display: grid;
-  gap: 4px;
-  line-height: 1.6;
-}
-.graph {
-  display: block;
+.hero-lanyard {
   width: 100%;
-  height: auto;
-  filter: grayscale(1);
+  height: clamp(320px, 34vw, 460px);
+  margin: 0;
 }
-:root[data-theme="dark"] .graph {
-  filter: grayscale(1) invert(1);
-}
-.graph-link {
+.hero-lanyard noscript img {
   display: block;
-  width: 100%;
-  max-width: 440px;
+  width: auto;
+  height: 100%;
+  margin: auto;
+  object-fit: cover;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-lanyard .lanyard {
+    pointer-events: none;
+  }
 }
 .hero-link {
   display: inline-block;
@@ -765,8 +763,8 @@ section {
   .hero-aside {
     gap: 18px;
   }
-  .graph-link {
-    max-width: 380px;
+  .hero-lanyard {
+    height: 380px;
   }
   .ticker {
     margin-top: 26px;
