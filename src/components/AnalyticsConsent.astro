@@ -2,9 +2,9 @@
 const containerId = "GTM-PR8HQC26";
 ---
 
-<div class="analytics-consent" data-container-id={containerId} hidden>
+<div class="site-privacy-choice" data-container-id={containerId} hidden>
   <p>Allow optional analytics to help understand visits to this site?</p>
-  <div class="analytics-consent__actions">
+  <div class="site-privacy-choice__actions">
     <button type="button" data-choice="declined">
       Decline
     </button>
@@ -13,14 +13,14 @@ const containerId = "GTM-PR8HQC26";
     </button>
   </div>
 </div>
-<button class="analytics-settings" type="button" hidden>
+<button class="site-privacy-settings" type="button" hidden>
   Analytics settings
 </button>
 
 <script>
-  const prompt = document.querySelector<HTMLElement>(".analytics-consent");
+  const prompt = document.querySelector<HTMLElement>(".site-privacy-choice");
   const settings = document.querySelector<HTMLButtonElement>(
-    ".analytics-settings",
+    ".site-privacy-settings",
   );
 
   if (prompt && settings) {
@@ -89,7 +89,7 @@ const containerId = "GTM-PR8HQC26";
 </script>
 
 <style>
-  .analytics-consent {
+  .site-privacy-choice {
     position: fixed;
     z-index: 30;
     inset-inline: 0;
@@ -104,24 +104,24 @@ const containerId = "GTM-PR8HQC26";
     color: var(--foreground);
   }
 
-  .analytics-consent[hidden],
-  .analytics-settings[hidden] {
+  .site-privacy-choice[hidden],
+  .site-privacy-settings[hidden] {
     display: none;
   }
 
-  .analytics-consent p {
+  .site-privacy-choice p {
     margin: 0;
     line-height: 1.5;
   }
 
-  .analytics-consent__actions {
+  .site-privacy-choice__actions {
     display: flex;
     flex-wrap: wrap;
     gap: 0.75rem;
   }
 
-  .analytics-consent button,
-  .analytics-settings {
+  .site-privacy-choice button,
+  .site-privacy-settings {
     border: 1px solid var(--border);
     background: var(--background);
     color: var(--foreground);
@@ -129,18 +129,18 @@ const containerId = "GTM-PR8HQC26";
     cursor: pointer;
   }
 
-  .analytics-settings {
+  .site-privacy-settings {
     display: block;
     margin: 3rem var(--page-gutter) 1rem auto;
     font-size: 0.8rem;
   }
 
   @media (max-width: 40rem) {
-    .analytics-consent {
+    .site-privacy-choice {
       display: block;
     }
 
-    .analytics-consent__actions {
+    .site-privacy-choice__actions {
       margin-top: 0.75rem;
     }
   }
