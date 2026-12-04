@@ -539,29 +539,29 @@ section {
 }
 .captcha {
   grid-column: 1/-1;
-  border: 1px solid var(--line);
-  min-height: 72px;
-  display: flex;
-  align-items: center;
-  padding: 20px;
-  color: var(--muted);
-  font-family: "DM Mono", monospace;
-  font-size: 0.7rem;
+  min-height: 65px;
 }
 .submit {
   grid-column: 1/-1;
   width: max-content;
-  border: 1px solid var(--line);
-  background: var(--soft);
-  color: var(--muted);
+  border: 1px solid var(--fg);
+  background: var(--fg);
+  color: var(--bg);
   padding: 14px 20px;
-  cursor: not-allowed;
+}
+.submit:hover {
+  background: var(--bg);
+  color: var(--fg);
+}
+.submit:disabled {
+  opacity: 0.6;
+  cursor: wait;
 }
 .contact-note {
   grid-column: 1/-1;
-  color: var(--muted);
+  color: var(--fg);
   font-family: "DM Mono", monospace;
-  font-size: 0.69rem;
+  font-size: 0.75rem;
   margin: 0;
 }
 .footer {

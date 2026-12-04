@@ -17,7 +17,7 @@ Run the same checks as CI before opening a pull request:
 npm run review
 ```
 
-The `review` script checks formatting, Astro and TypeScript diagnostics, and the production build.
+The `review` script checks formatting, Astro and TypeScript diagnostics, contact Worker tests, and the production build.
 
 ## Content and deployment
 
@@ -29,4 +29,6 @@ Pushes to `main` deploy through [GitHub Actions](.github/workflows/deploy.yml). 
 
 The standalone design review mockup remains local under `.local/mockup/`. That directory is ignored by Git and excluded from the site build.
 
-The contact form is a disabled preview until a delivery service and spam protection are configured. Tag Manager loads only after a visitor allows optional analytics; GA4 reporting still requires a tag configured in the container.
+The contact form posts to the Cloudflare Worker in `contact-worker/`. Its production configuration needs an Email Service binding named `EMAIL`, a secret named `TURNSTILE_SECRET`, and routes for `/api/contact` on both the apex and `www` domains. The Turnstile secret is stored in Cloudflare, never in this repository. Deploy Worker changes with `npm run deploy:contact` after authenticating Wrangler.
+
+Tag Manager loads only after a visitor allows optional analytics. The published container includes a GA4 tag.

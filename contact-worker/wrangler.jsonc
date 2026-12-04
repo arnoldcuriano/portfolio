@@ -1,0 +1,23 @@
+{
+  "name": "portfolio-contact",
+  "main": "index.mjs",
+  "compatibility_date": "2026-12-04",
+  "workers_dev": false,
+  "routes": [
+    {
+      "pattern": "arnoldcuriano.com/api/contact",
+      "zone_name": "arnoldcuriano.com",
+    },
+    {
+      "pattern": "www.arnoldcuriano.com/api/contact",
+      "zone_name": "arnoldcuriano.com",
+    },
+  ],
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "destination_address": "arnoldcuriano84@gmail.com",
+      "allowed_sender_addresses": ["contact@arnoldcuriano.com"],
+    },
+  ],
+}

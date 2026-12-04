@@ -7,9 +7,11 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "format": "prettier --write \"src/**/*.{astro,ts,css}\" astro.config.mjs package.json tsconfig.json .prettierrc.json",
-    "format:check": "prettier --check \"src/**/*.{astro,ts,css}\" astro.config.mjs package.json tsconfig.json .prettierrc.json",
-    "review": "npm run format:check && npm run check && npm run build"
+    "format": "prettier --write \"src/**/*.{astro,ts,css}\" \"contact-worker/**/*.{mjs,jsonc}\" astro.config.mjs package.json tsconfig.json .prettierrc.json",
+    "format:check": "prettier --check \"src/**/*.{astro,ts,css}\" \"contact-worker/**/*.{mjs,jsonc}\" astro.config.mjs package.json tsconfig.json .prettierrc.json",
+    "test:contact": "node --test contact-worker/index.test.mjs",
+    "review": "npm run format:check && npm run check && npm run test:contact && npm run build",
+    "deploy:contact": "wrangler deploy --config contact-worker/wrangler.jsonc"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.0.2",
@@ -24,6 +26,7 @@
     "@astrojs/check": "^0.9.10",
     "prettier": "^3.6.2",
     "prettier-plugin-astro": "^1.1.0",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "wrangler": "^4.171.0"
   }
 }
