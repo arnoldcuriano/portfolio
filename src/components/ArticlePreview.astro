@@ -1,0 +1,39 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  post: CollectionEntry<"blog">;
+}
+
+const { post } = Astro.props;
+---
+
+<article class="article-preview">
+  <a href={`/blog/${post.id}/`} aria-label={`Read ${post.data.title}`}>
+    <img
+      src={post.data.image}
+      alt={post.data.imageAlt}
+      width="1664"
+      height="935"
+      loading="lazy"
+    />
+  </a>
+  <div>
+    <p class="mono muted article-meta">
+      <time datetime={post.data.publishedAt.toISOString()}>
+        {post.data.publishedAt.toLocaleDateString("en-US", {
+          year: "numeric",
+          month: "short",
+          day: "numeric",
+          timeZone: "UTC",
+        })}
+      </time>
+      <span aria-hidden="true"> / </span>
+      {post.data.tags.join(" · ")}
+    </p>
+    <h3>
+      <a href={`/blog/${post.id}/`}>{post.data.title}</a>
+    </h3>
+    <p>{post.data.description}</p>
+  </div>
+</article>

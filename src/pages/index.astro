@@ -2,6 +2,12 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import WorkRow from "../components/WorkRow.astro";
 import Lanyard from "../components/Lanyard.jsx";
+import { getCollection } from "astro:content";
+import ArticlePreview from "../components/ArticlePreview.astro";
+
+const latestPosts = (await getCollection("blog", ({ data }) => !data.draft))
+  .sort((a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf())
+  .slice(0, 3);
 
 const projects = [
   ["Hyundai Site", "https://www.hyundai.com/", "Adobe Experience Manager"],
@@ -441,7 +447,14 @@ const capabilities = [
     <div class="section-head">
       <h2 id="writing-title">Writing</h2>
     </div>
-    <p class="writing-empty">Articles coming soon.</p>
+    <div class="article-list">
+      {latestPosts.map((post) => (
+        <ArticlePreview post={post} />
+      ))}
+    </div>
+    <a class="mono all-writing" href="/blog/">
+      ALL WRITING
+    </a>
   </section>
 
   <section

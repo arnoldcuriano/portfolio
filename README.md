@@ -23,7 +23,7 @@ The `review` script checks formatting, Astro and TypeScript diagnostics, contact
 
 The LinkedIn brand icon is from [Font Awesome Free](https://fontawesome.com/license/free) (CC BY 4.0).
 
-Pages and components live in `src/`. Blog posts use Markdown or MDX in `src/content/blog/` and Astro Content Collections; no posts have been published yet. Static assets live in `public/`.
+Pages and components live in `src/`. Blog posts use Markdown or MDX in `src/content/blog/` and Astro Content Collections. Each post has a featured image in `public/writing/`. Static assets live in `public/`.
 
 Work is presented as a text list. The resume PDF in `public/` is available to view and download from the site.
 

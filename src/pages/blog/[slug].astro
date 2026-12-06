@@ -1,0 +1,53 @@
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("blog", ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<BaseLayout
+  title={`${post.data.title} — Arnold Curiano`}
+  description={post.data.description}
+  image={post.data.image}
+  imageAlt={post.data.imageAlt}
+  article
+  publishedAt={post.data.publishedAt}
+>
+  <article class="wrap article-page">
+    <a class="mono article-back" href="/blog/">
+      ← ALL WRITING
+    </a>
+    <header class="article-header">
+      <p class="mono muted article-meta">
+        <time datetime={post.data.publishedAt.toISOString()}>
+          {post.data.publishedAt.toLocaleDateString("en-US", {
+            year: "numeric",
+            month: "long",
+            day: "numeric",
+            timeZone: "UTC",
+          })}
+        </time>
+        <span aria-hidden="true"> / </span>
+        {post.data.tags.join(" · ")}
+      </p>
+      <h1>{post.data.title}</h1>
+      <p class="article-deck">{post.data.description}</p>
+    </header>
+    <img
+      class="article-hero-image"
+      src={post.data.image}
+      alt={post.data.imageAlt}
+      width="1664"
+      height="935"
+    />
+    <div class="article-body">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>

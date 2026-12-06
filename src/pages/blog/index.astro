@@ -1,0 +1,27 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticlePreview from "../../components/ArticlePreview.astro";
+
+const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf(),
+);
+---
+
+<BaseLayout
+  title="Writing — Arnold Curiano"
+  description="Notes on building, deploying, and maintaining software by Arnold Curiano."
+>
+  <div class="wrap article-index">
+    <div class="page-heading">
+      <p class="mono muted">ARNOLD CURIANO / WRITING</p>
+      <h1>Writing</h1>
+      <p>Notes from building this portfolio and the tools around it.</p>
+    </div>
+    <div class="article-list">
+      {posts.map((post) => (
+        <ArticlePreview post={post} />
+      ))}
+    </div>
+  </div>
+</BaseLayout>
