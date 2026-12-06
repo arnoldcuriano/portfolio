@@ -4,6 +4,8 @@ import WorkRow from "../components/WorkRow.astro";
 import Lanyard from "../components/Lanyard.jsx";
 import { getCollection } from "astro:content";
 import ArticlePreview from "../components/ArticlePreview.astro";
+import ProfileCard from "../components/ProfileCard.jsx";
+import CertificatePreview from "../components/CertificatePreview.jsx";
 
 const latestPosts = (await getCollection("blog", ({ data }) => !data.draft))
   .sort((a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf())
@@ -259,6 +261,7 @@ const capabilities = [
         </h1>
         <div
           class="ticker"
+          role="img"
           aria-label="Technologies: JavaScript, HTML, CSS, React, Node.js, Tailwind CSS, PHP"
         >
           <div class="ticker-track" aria-hidden="true">
@@ -407,7 +410,7 @@ const capabilities = [
       <h2 id="about-title">About</h2>
     </div>
     <div class="about-grid">
-      <p>
+      <p class="about-lead">
         I work across frontend and backend development, including websites,
         WordPress and full-stack applications.
       </p>
@@ -423,6 +426,26 @@ const capabilities = [
           Download PDF
         </a>
       </div>
+      <div class="about-profile">
+        <ProfileCard
+          name="Arnold Curiano"
+          title="Full-Stack Developer"
+          avatarUrl="/arnold-graduation-portrait.jpg"
+          iconUrl={undefined}
+          miniAvatarUrl={undefined}
+          onContactClick={undefined}
+          backdropColor={undefined}
+          showUserInfo={false}
+          holo={0}
+          glare={0.08}
+          tiltStrength={3}
+          parallax={1}
+          radius={4}
+          intro={false}
+          enableMobileTilt={false}
+          client:visible
+        />
+      </div>
     </div>
   </section>
 
@@ -434,9 +457,20 @@ const capabilities = [
     <div class="section-head">
       <h2 id="cert-title">Certifications</h2>
     </div>
-    <p class="writing-empty">
-      Certification details will be added when available.
-    </p>
+    <div class="certificate-entry">
+      <CertificatePreview client:visible />
+      <div>
+        <h3>MongoDB - The Complete MongoDB Developers Course</h3>
+        <p class="mono muted">Udemy · Knowledge Nest · October 2026</p>
+        <a
+          href="/certificates/mongodb-developers-course.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          View Certificate
+        </a>
+      </div>
+    </div>
   </section>
 
   <section
