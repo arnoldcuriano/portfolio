@@ -564,33 +564,6 @@ section {
 .about-grid {
   min-width: 0;
 }
-.about-profile {
-  width: min(100%, 240px);
-  justify-self: end;
-}
-.about-profile .profile-card {
-  width: 100%;
-}
-.about-profile .profile-card__body {
-  box-shadow: none;
-  backdrop-filter: none;
-}
-@media (min-width: 900px) {
-  .about-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(200px, 240px);
-    column-gap: clamp(24px, 3vw, 48px);
-    align-items: start;
-  }
-  .about-grid > p,
-  .about-grid > .small-links {
-    grid-column: 1;
-  }
-  .about-profile {
-    grid-column: 2;
-    grid-row: 1 / 4;
-  }
-}
 .certificate-entry {
   display: grid;
   grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
@@ -618,9 +591,6 @@ section {
 @media (max-width: 650px) {
   .certificate-entry {
     grid-template-columns: 1fr;
-  }
-  .about-profile {
-    margin: 32px auto 0;
   }
 }
 .about-grid > p:first-child {

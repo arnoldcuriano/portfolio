@@ -4,7 +4,6 @@ import WorkRow from "../components/WorkRow.astro";
 import Lanyard from "../components/Lanyard.jsx";
 import { getCollection } from "astro:content";
 import ArticlePreview from "../components/ArticlePreview.astro";
-import ProfileCard from "../components/ProfileCard.jsx";
 import CertificatePreview from "../components/CertificatePreview.jsx";
 
 const latestPosts = (await getCollection("blog", ({ data }) => !data.draft))
@@ -425,26 +424,6 @@ const capabilities = [
         <a href="/Arnold-Curiano-Resume.pdf" download>
           Download PDF
         </a>
-      </div>
-      <div class="about-profile">
-        <ProfileCard
-          name="Arnold Curiano"
-          title="Full-Stack Developer"
-          avatarUrl="/arnold-graduation-portrait.jpg"
-          iconUrl={undefined}
-          miniAvatarUrl={undefined}
-          onContactClick={undefined}
-          backdropColor={undefined}
-          showUserInfo={false}
-          holo={0}
-          glare={0.08}
-          tiltStrength={3}
-          parallax={1}
-          radius={4}
-          intro={false}
-          enableMobileTilt={false}
-          client:visible
-        />
       </div>
     </div>
   </section>
