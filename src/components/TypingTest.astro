@@ -31,8 +31,18 @@
           <strong id="typing-time">
             0<small>s</small>
           </strong>
-          <span class="mono">TIME</span>
+          <span class="mono">TIME LEFT</span>
         </div>
+      </div>
+      <div
+        class="typing-test-result"
+        id="typing-result"
+        role="status"
+        tabindex="-1"
+        hidden
+      >
+        <strong id="typing-result-title"></strong>
+        <p id="typing-result-summary"></p>
       </div>
       <label class="typing-test-surface" for="typing-entry">
         <span class="sr-only">Type the passage</span>
@@ -66,7 +76,6 @@
         Click the words or start typing. On mobile, tap the words to open your
         keyboard.
       </p>
-      <p class="typing-test-status mono" id="typing-status" role="status"></p>
     </div>
   </div>
 </dialog>
@@ -89,7 +98,13 @@
   const speed = document.querySelector<HTMLElement>("#typing-speed")!;
   const accuracy = document.querySelector<HTMLElement>("#typing-accuracy")!;
   const time = document.querySelector<HTMLElement>("#typing-time")!;
-  const status = document.querySelector<HTMLElement>("#typing-status")!;
+  const result = document.querySelector<HTMLElement>("#typing-result")!;
+  const resultTitle = document.querySelector<HTMLElement>(
+    "#typing-result-title",
+  )!;
+  const resultSummary = document.querySelector<HTMLElement>(
+    "#typing-result-summary",
+  )!;
   const hint = document.querySelector<HTMLElement>("#typing-hint")!;
   const keyboard = document.querySelector<HTMLElement>("#typing-keyboard")!;
   let passageIndex = 0;
@@ -137,22 +152,25 @@
     speed.textContent =
       elapsed >= 1 ? String(Math.round(correct / 5 / (elapsed / 60))) : "0";
     accuracy.innerHTML = `${input.value.length ? Math.round((correct / input.value.length) * 100) : 100}<small>%</small>`;
-    time.innerHTML = `${Math.floor(elapsed)}<small>s</small>`;
+    time.innerHTML = `${Math.max(0, Math.ceil(30 - elapsed))}<small>s</small>`;
   }
 
   function finish(message: string) {
     clearInterval(timer);
     timer = undefined;
     input.disabled = true;
-    hint.textContent = "Use Restart for another attempt.";
-    status.textContent = `${message}. ${speed.textContent} WPM, ${accuracy.textContent} accuracy.`;
+    resultTitle.textContent = message;
+    resultSummary.textContent = `${speed.textContent} WPM · ${accuracy.textContent} accuracy`;
+    result.hidden = false;
+    dialog.classList.add("is-finished");
+    result.focus();
   }
 
   function tick() {
     if (startedAt === null) return;
     const elapsed = Math.min(30, (performance.now() - startedAt) / 1000);
     renderStats(elapsed);
-    if (elapsed === 30) finish("Time is up");
+    if (elapsed === 30) finish("TIME'S UP");
   }
 
   function reset(next = false) {
@@ -166,7 +184,8 @@
     readablePrompt.textContent = passages[passageIndex];
     hint.textContent =
       "Click the words or start typing. On mobile, tap the words to open your keyboard.";
-    status.textContent = "";
+    result.hidden = true;
+    dialog.classList.remove("is-finished");
     renderPrompt();
     renderStats();
   }
@@ -178,7 +197,8 @@
     }
     renderPrompt();
     tick();
-    if (input.value === passages[passageIndex]) finish("Passage complete");
+    if (!input.disabled && input.value === passages[passageIndex])
+      finish("PASSAGE COMPLETE");
   });
   input.addEventListener("keydown", (event) => {
     if (event.key === "Enter") event.preventDefault();
@@ -288,6 +308,27 @@
     font-size: 0.65rem;
     letter-spacing: 0.12em;
   }
+  .typing-test-result {
+    margin: clamp(56px, 8vw, 96px) auto 0;
+    text-align: center;
+  }
+  .typing-test-result[hidden],
+  .typing-test.is-finished .typing-test-surface,
+  .typing-test.is-finished .typing-test-keyboard,
+  .typing-test.is-finished .typing-test-hint {
+    display: none;
+  }
+  .typing-test-result strong {
+    font:
+      500 clamp(1.6rem, 4vw, 2.5rem)/1.2 Inter,
+      sans-serif;
+    letter-spacing: -0.04em;
+  }
+  .typing-test-result p {
+    margin: 12px 0 0;
+    color: #b8b8c0;
+    font-size: 0.8rem;
+  }
   .typing-test-surface {
     position: relative;
     display: block;
@@ -377,17 +418,10 @@
     gap: 22px;
     margin-top: 22px;
   }
-  .typing-test-hint,
-  .typing-test-status {
+  .typing-test-hint {
     color: #b8b8c0;
     text-align: center;
-  }
-  .typing-test-hint {
     margin: 18px 0 0;
-  }
-  .typing-test-status {
-    min-height: 1.5em;
-    margin: 12px 0 0;
   }
   .sr-only {
     position: absolute;
