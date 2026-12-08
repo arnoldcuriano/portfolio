@@ -208,6 +208,14 @@ section {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
+.typing-test-trigger {
+  display: inline-grid;
+  place-items: center;
+  min-width: 44px;
+}
+.typing-test-trigger[hidden] {
+  display: none;
+}
 .socials {
   position: relative;
 }
@@ -378,32 +386,12 @@ section {
 #work [hidden] {
   display: none !important;
 }
-.work-head-actions {
-  display: flex;
-  align-items: baseline;
-  justify-content: flex-end;
-  gap: 24px;
-  flex-wrap: wrap;
-}
-#work .work-head-actions p {
-  margin: 0;
-}
-.typing-test-trigger {
-  border: 0;
-  border-bottom: 1px solid currentColor;
-  padding: 0 0 3px;
-  background: none;
-  color: var(--fg);
-  font: inherit;
-}
 .project-explorer {
   display: grid;
   grid-template-columns: minmax(0, 1.6fr) repeat(2, minmax(0, 1fr));
   gap: 16px;
-  margin-bottom: 26px;
-  padding: 18px 0 22px;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
+  margin-bottom: 18px;
+  padding: 0 0 12px;
 }
 .project-filter-field {
   min-width: 0;
@@ -523,7 +511,7 @@ section {
   grid-template-columns: 32px minmax(0, 1fr);
   column-gap: 12px;
   row-gap: 5px;
-  align-content: center;
+  align-content: start;
   min-height: 62px;
   padding: 9px 0;
   text-decoration: none;
@@ -598,6 +586,10 @@ section {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: clamp(20px, 2vw, 32px);
+    row-gap: 8px;
+  }
+  #work .project-list li {
+    border-bottom: 0;
   }
   #work .project-group {
     border-top: 1px solid var(--line);

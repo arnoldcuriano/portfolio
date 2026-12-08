@@ -5,7 +5,6 @@ import Lanyard from "../components/Lanyard.jsx";
 import { getCollection } from "astro:content";
 import ArticlePreview from "../components/ArticlePreview.astro";
 import CertificatePreview from "../components/CertificatePreview.jsx";
-import TypingTest from "../components/TypingTest.astro";
 
 const latestPosts = (await getCollection("blog", ({ data }) => !data.draft))
   .sort((a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf())
@@ -322,14 +321,9 @@ const capabilities = [
   <section id="work" class="section wrap rule" aria-labelledby="work-title">
     <div class="section-head">
       <h2 id="work-title">Projects</h2>
-      <div class="work-head-actions mono">
-        <p class="muted" id="work-count" aria-live="polite">
-          28 ENTRIES
-        </p>
-        <button class="typing-test-trigger" type="button" hidden>
-          TRY TYPING TEST
-        </button>
-      </div>
+      <p class="mono muted" id="work-count" aria-live="polite">
+        28 ENTRIES
+      </p>
     </div>
     <div class="work-content">
       <div class="project-explorer" hidden>
@@ -410,7 +404,6 @@ const capabilities = [
       ))}
     </div>
   </section>
-  <TypingTest />
 
   <section
     id="capabilities"
