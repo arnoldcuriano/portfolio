@@ -5,6 +5,7 @@ import Lanyard from "../components/Lanyard.jsx";
 import { getCollection } from "astro:content";
 import ArticlePreview from "../components/ArticlePreview.astro";
 import CertificatePreview from "../components/CertificatePreview.jsx";
+import TypingTest from "../components/TypingTest.astro";
 
 const latestPosts = (await getCollection("blog", ({ data }) => !data.draft))
   .sort((a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf())
@@ -321,16 +322,76 @@ const capabilities = [
   <section id="work" class="section wrap rule" aria-labelledby="work-title">
     <div class="section-head">
       <h2 id="work-title">Projects</h2>
-      <p class="mono muted">14 PROJECTS</p>
+      <div class="work-head-actions mono">
+        <p class="muted" id="work-count" aria-live="polite">
+          28 ENTRIES
+        </p>
+        <button class="typing-test-trigger" type="button" hidden>
+          TRY TYPING TEST
+        </button>
+      </div>
     </div>
     <div class="work-content">
-      <ol class="project-list">
+      <div class="project-explorer" hidden>
+        <div class="project-filter-field project-search-field">
+          <label class="mono muted" for="project-search">
+            SEARCH
+          </label>
+          <input
+            id="project-search"
+            type="search"
+            placeholder="Project or technology"
+            autocomplete="off"
+          />
+        </div>
+        <div class="project-filter-field">
+          <label class="mono muted" for="project-type">
+            WORK TYPE
+          </label>
+          <div class="project-select-wrap">
+            <select class="project-filter-select" id="project-type">
+              <option value="all">All work</option>
+              <option>Projects</option>
+              {otherWork.map((group) => (
+                <option>{group.title}</option>
+              ))}
+            </select>
+          </div>
+        </div>
+        <div class="project-filter-field">
+          <label class="mono muted" for="project-technology">
+            TECHNOLOGY
+          </label>
+          <div class="project-select-wrap">
+            <select class="project-filter-select" id="project-technology">
+              <option value="all">All technologies</option>
+              <option>WordPress</option>
+              <option>Shopify</option>
+              <option>React</option>
+              <option>Adobe Experience Manager</option>
+              <option>Tailwind CSS</option>
+              <option>MySQL</option>
+              <option>Bootstrap 5</option>
+              <option>GloriaFood</option>
+              <option>cPanel</option>
+              <option>AWS</option>
+              <option>Go High-Level</option>
+              <option>JavaScript</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <p class="project-empty" hidden>
+        No projects match these filters. Try another search or choose “All
+        work.”
+      </p>
+      <ol class="project-list" data-project-group="Projects">
         {projects.map(([title, url, stack], index) => (
           <WorkRow number={index + 1} title={title} url={url} stack={stack} />
         ))}
       </ol>
       {otherWork.map((group, groupIndex) => (
-        <div class="project-group">
+        <div class="project-group" data-project-group={group.title}>
           <h3 id={`project-group-${groupIndex}`}>{group.title}</h3>
           <ol
             class="project-list"
@@ -349,6 +410,7 @@ const capabilities = [
       ))}
     </div>
   </section>
+  <TypingTest />
 
   <section
     id="capabilities"
@@ -612,6 +674,50 @@ const capabilities = [
 </BaseLayout>
 
 <script>
+  const explorer = document.querySelector<HTMLElement>(".project-explorer")!;
+  const search = document.querySelector<HTMLInputElement>("#project-search")!;
+  const type = document.querySelector<HTMLSelectElement>("#project-type")!;
+  const technology = document.querySelector<HTMLSelectElement>(
+    "#project-technology",
+  )!;
+  const count = document.querySelector<HTMLElement>("#work-count")!;
+  const empty = document.querySelector<HTMLElement>(".project-empty")!;
+  const groups = [
+    ...document.querySelectorAll<HTMLElement>("[data-project-group]"),
+  ];
+  const filterProjects = () => {
+    const query = search.value.trim().toLocaleLowerCase();
+    const tech = technology.value.toLocaleLowerCase();
+    let visible = 0;
+    for (const group of groups) {
+      const selected =
+        type.value === "all" || group.dataset.projectGroup === type.value;
+      let groupVisible = 0;
+      for (const item of group.querySelectorAll<HTMLLIElement>("li")) {
+        const title =
+          item
+            .querySelector(".project-name")
+            ?.textContent?.toLocaleLowerCase() ?? "";
+        const stack =
+          item.querySelector(".stack")?.textContent?.toLocaleLowerCase() ?? "";
+        const matches =
+          selected &&
+          (!query || `${title} ${stack}`.includes(query)) &&
+          (tech === "all" || stack.includes(tech));
+        item.hidden = !matches;
+        if (matches) groupVisible++;
+      }
+      group.hidden = groupVisible === 0;
+      visible += groupVisible;
+    }
+    count.textContent = `${visible} ${visible === 1 ? "ENTRY" : "ENTRIES"}`;
+    empty.hidden = visible !== 0;
+  };
+  search.addEventListener("input", filterProjects);
+  type.addEventListener("change", filterProjects);
+  technology.addEventListener("change", filterProjects);
+  explorer.hidden = false;
+
   if (
     !matchMedia("(prefers-reduced-motion: reduce)").matches &&
     "IntersectionObserver" in window
