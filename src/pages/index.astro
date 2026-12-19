@@ -11,7 +11,11 @@ const latestPosts = (await getCollection("blog", ({ data }) => !data.draft))
   .slice(0, 3);
 
 const projects = [
-  ["Hyundai Site", "https://www.hyundai.com/", "Adobe Experience Manager"],
+  [
+    "BGE Core — Internal operations ERP",
+    "",
+    "React · Next.js · TypeScript · Node.js · MongoDB · AWS · Playwright",
+  ],
   [
     "EQ Diapers Theme",
     "https://eqdiapers.com.ph/",
@@ -23,14 +27,15 @@ const projects = [
     "WordPress · Elementor Pro · ACF Pro",
   ],
   [
+    "QuickTools",
+    "https://quick-tools-mu-sable.vercel.app/",
+    "Open source · React · TypeScript · Tailwind CSS",
+  ],
+  ["Hyundai Site", "https://www.hyundai.com/", "Adobe Experience Manager"],
+  [
     "Beta Electromech",
     "https://betaelectromech.ph/",
     "WordPress · Elementor Pro · ACF Pro",
-  ],
-  [
-    "QuickTools",
-    "https://quick-tools-mu-sable.vercel.app/",
-    "Developer tools · React · Tailwind CSS · Open-source tools · xcerjAI project contributor",
   ],
   [
     "OnePHP Technology",
@@ -96,14 +101,7 @@ const otherWork = [
   },
   {
     title: "Unavailable projects",
-    items: [
-      [
-        "app.beglobalecommerce.com",
-        "",
-        "React · Node.js · AWS Lambda · S3 · System Parameter Manager",
-      ],
-      ["hr.grandtech.com", "", "QA of HR system"],
-    ],
+    items: [["hr.grandtech.com", "", "QA of HR system"]],
   },
   {
     title: "Mobile app",
@@ -119,11 +117,6 @@ const otherWork = [
     title: "Side projects",
     items: [
       [
-        "QuickTools",
-        "https://quick-tools-mu-sable.vercel.app/",
-        "Developer tools · React · Tailwind CSS · open-source tools · xcerjAI project contributor",
-      ],
-      [
         "Drum Kit",
         "https://github.com/arnoldcuriano/Drum-Kit-Starting-Files",
         "HTML · CSS · JavaScript",
@@ -136,6 +129,54 @@ const otherWork = [
     ],
   },
 ] as const;
+
+const projectEvidence: Record<
+  string,
+  {
+    id: string;
+    summary: string;
+    sample: string;
+    sampleUrl?: string;
+    sampleLabel?: string;
+  }
+> = {
+  "BGE Core — Internal operations ERP": {
+    id: "bge-core",
+    summary:
+      "Built internal workflows for HR, IT inventory, and equipment loans.",
+    sample:
+      "Example with fictional data: HR requests a laptop for an employee. A temporary loan requires start and expected return dates; permanent assignment stays the default. IT records the return, and the laptop goes back to Available. The app is internal; no public demo.",
+  },
+  "EQ Diapers Theme": {
+    id: "eq-diapers",
+    summary: "Built a custom WordPress theme and editable ACF product catalog.",
+    sample:
+      "An editor can change product details, pack sizes, and store links without editing templates or asking a developer.",
+    sampleUrl: "https://eqdiapers.com.ph/",
+    sampleLabel: "View the public catalog",
+  },
+  "The Good Home Daily": {
+    id: "the-good-home-daily",
+    summary:
+      "Improved responsive Elementor layouts and helped audit performance and accessibility.",
+    sample:
+      "The team prioritized a late-loading homepage image and retested keyboard navigation and pagination. Mobile lab LCP went from 2.12s to 1.58s in the tests, not in real-user field data.",
+    sampleUrl: "https://thegoodhomedaily.com/",
+    sampleLabel: "View the public homepage",
+  },
+  QuickTools: {
+    id: "quicktools",
+    summary:
+      "Built an open-source collection of developer utilities, selected for the XERJ Corpus Hub.",
+    sample:
+      "Try the JSON Converter with a small, non-sensitive sample payload, or browse the TypeScript source.",
+    sampleUrl: "https://github.com/arnoldcuriano/QuickTools",
+    sampleLabel: "Browse the source code",
+  },
+};
+const projectCount =
+  projects.length +
+  otherWork.reduce((total, group) => total + group.items.length, 0);
 
 const ticker = [
   ["javascript", "F7DF1E"],
@@ -155,6 +196,8 @@ const capabilities = [
       ["CSS", "css", "663399"],
       ["JavaScript", "javascript", "F7DF1E"],
       ["React", "react", "61DAFB"],
+      ["Next.js", "nextdotjs", "888888"],
+      ["TypeScript", "typescript", "3178C6"],
       ["Astro", "astro", "BC52EE"],
       ["Tailwind CSS", "tailwindcss", "06B6D4"],
     ],
@@ -329,7 +372,7 @@ const capabilities = [
     <div class="section-head">
       <h2 id="work-title">Projects</h2>
       <p class="mono muted" id="work-count" aria-live="polite">
-        28 ENTRIES
+        {projectCount} ENTRIES
       </p>
     </div>
     <div class="work-content">
@@ -369,6 +412,9 @@ const capabilities = [
               <option>WordPress</option>
               <option>Shopify</option>
               <option>React</option>
+              <option>Next.js</option>
+              <option>TypeScript</option>
+              <option>Node.js</option>
               <option>Adobe Experience Manager</option>
               <option>Tailwind CSS</option>
               <option>MySQL</option>
@@ -388,7 +434,13 @@ const capabilities = [
       </p>
       <ol class="project-list" data-project-group="Projects">
         {projects.map(([title, url, stack], index) => (
-          <WorkRow number={index + 1} title={title} url={url} stack={stack} />
+          <WorkRow
+            number={index + 1}
+            title={title}
+            url={url}
+            stack={stack}
+            evidence={projectEvidence[title]}
+          />
         ))}
       </ol>
       {otherWork.map((group, groupIndex) => (
@@ -472,8 +524,9 @@ const capabilities = [
     </div>
     <div class="about-grid">
       <p class="about-lead">
-        I work across frontend and backend development, including websites,
-        WordPress and full-stack applications.
+        I build internal tools and APIs with React, Next.js, TypeScript, and
+        Node.js. I also build custom WordPress sites with Elementor and ACF, so
+        editors can maintain content on their own.
       </p>
       <p class="about-meta muted">
         Based in the Philippines, with 5+ years of development experience and

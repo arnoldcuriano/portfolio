@@ -4,13 +4,20 @@ interface Props {
   title: string;
   url: string;
   stack: string;
+  evidence?: {
+    id: string;
+    summary: string;
+    sample: string;
+    sampleUrl?: string;
+    sampleLabel?: string;
+  };
 }
 
-const { number, title, url, stack } = Astro.props;
+const { number, title, url, stack, evidence } = Astro.props;
 const Tag = url ? "a" : "div";
 ---
 
-<li>
+<li id={evidence?.id}>
   <Tag
     class:list={["project-row", { "project-link": Boolean(url) }]}
     href={url || undefined}
@@ -23,4 +30,50 @@ const Tag = url ? "a" : "div";
     <span class="project-name">{title}</span>
     <span class="stack">{stack}</span>
   </Tag>
+  {evidence && (
+    <div class="project-evidence">
+      <p>{evidence.summary}</p>
+      <details>
+        <summary aria-label={`Use case and sample: ${title}`}>
+          Use case &amp; sample
+        </summary>
+        <p>{evidence.sample}</p>
+        {evidence.sampleUrl && evidence.sampleLabel && (
+          <a href={evidence.sampleUrl}>{evidence.sampleLabel}</a>
+        )}
+      </details>
+    </div>
+  )}
 </li>
+
+<style>
+  li[id] {
+    scroll-margin-top: 95px;
+  }
+  .project-evidence {
+    margin: 0 0 12px 44px;
+    color: var(--muted);
+    font-size: 0.86rem;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
+  .project-evidence p {
+    margin: 0;
+  }
+  details > p,
+  details > a {
+    display: block;
+    margin-top: 6px;
+  }
+  summary {
+    width: fit-content;
+    min-height: 32px;
+    padding: 5px 0;
+    color: var(--fg);
+    cursor: pointer;
+  }
+  summary:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+</style>
